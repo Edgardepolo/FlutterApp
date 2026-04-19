@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import "components.dart";
 
 void main() {
   runApp(const MyApp());
@@ -58,13 +59,12 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _incrementCounter() {
     setState(() {
-     
       _counter++;
     });
-    }
-    void _decrementCounter() {
+  }
+
+  void _decrementCounter() {
     setState(() {
-     
       _counter--;
     });
   }
@@ -87,6 +87,69 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
+      drawer: Drawer(
+
+       child: SafeArea(
+
+         child: ListView(
+
+           padding: EdgeInsets.zero,
+
+           children: [
+
+             DrawerHeader(
+
+               decoration: BoxDecoration(
+
+                 color: Theme.of(context).colorScheme.primaryContainer,
+
+               ),
+
+               child: Align(
+
+                 alignment: Alignment.bottomLeft,
+
+                 child: Text(
+
+                   'Menu',
+
+                   style: Theme.of(context).textTheme.headlineSmall,
+
+                 ),
+
+               ),
+
+             ),
+
+             ListTile(
+
+               leading: const Icon(Icons.pages),
+
+               title: const Text('Componentes'),
+
+               onTap: () {
+
+                 Navigator.pop(context); // fecha o drawer
+
+                 Navigator.push(
+
+                   context,
+
+                   MaterialPageRoute(builder: (_) => const ComponentsPage()),
+
+                 );
+
+               },
+
+             ),
+
+           ],
+
+         ),
+
+       ),
+
+     ),
       body: Center(
         // Center is a layout widget. It takes a single child and positions it
         // in the middle of the parent.
@@ -111,17 +174,11 @@ class _MyHomePageState extends State<MyHomePage> {
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
-             TextButton(onPressed: _incrementCounter, child: Text('Increment')),
-           TextButton(onPressed: _decrementCounter, child: Text('Decrement')),
-
+            TextButton(onPressed: _incrementCounter, child: Text('Increment')),
+            TextButton(onPressed: _decrementCounter, child: Text('Decrement')),
           ],
         ),
       ),
-      
-     
-      ); // This trailing comma makes auto-formatting nicer for build methods.
-  
-  
-  
+    ); // This trailing comma makes auto-formatting nicer for build methods.
   }
 }
